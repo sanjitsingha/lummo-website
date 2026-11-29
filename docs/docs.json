@@ -4,9 +4,9 @@
   "name": "lummo",
   "description": "Documentation for lummo: Spotlight search, quick math, conversions, system commands and clipboard history for Windows and elementary OS.",
   "colors": {
-    "primary": "#6D28D9",
-    "light": "#6BB1FE",
-    "dark": "#7C3AED"
+    "primary": "#3B2976",
+    "light": "#C1ACE5",
+    "dark": "#3B2976"
   },
   "appearance": {
     "default": "dark",
@@ -107,6 +107,12 @@
           "help/troubleshooting",
           "help/updates",
           "help/privacy"
+        ]
+      },
+      {
+        "group": "Search",
+        "pages": [
+          "untitled-page"
         ]
       }
     ]
