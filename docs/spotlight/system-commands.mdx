@@ -1,0 +1,66 @@
+---
+title: "System commands"
+description: "Switch system settings on and off, and open any settings page, from Spotlight."
+icon: "toggle-right"
+---
+
+Type what you want to change and press <kbd>Enter</kbd>. lummo makes the change itself. It doesn't send you to a settings page to do it by hand.
+
+```text
+dark mode
+mute
+bluetooth
+night light
+volume up
+power saver
+```
+
+## What you can do
+
+<Tabs>
+  <Tab title="elementary OS">
+    More than 370 commands, in groups such as:
+
+    | Group | Examples |
+    |---|---|
+    | Appearance | Toggle dark mode, accent colours, text size |
+    | Sound and media | Mute, volume up and down, play or pause, next track |
+    | Display | Brightness, Night Light, colour filters |
+    | Network | Wi-Fi, Bluetooth, airplane mode |
+    | Power | Keep awake, power mode, sleep when idle |
+    | Workspaces | Go to workspace 1 to 9, move a window there |
+    | Dock, panel and hot corners | Dock size, panel menus, hot corner actions |
+    | Touchpad, mouse and keyboard | Tap to click, pointer speed, key repeat |
+    | Session | Lock, sleep, restart, shut down, log out |
+
+    When a switch changes, the on-screen display shows whether it is now on or off.
+  </Tab>
+  <Tab title="Windows">
+    Many switches change the setting directly, as Windows' own switch does. The others open the tool, folder or control panel that has it.
+
+    Examples: dark mode, Bluetooth, Wi-Fi, volume, Night Light, lock, sleep, restart, empty the Recycle Bin.
+  </Tab>
+</Tabs>
+
+## Settings pages
+
+Spotlight also opens the system's Settings app at the right page:
+
+```text
+change wallpaper
+connect to wifi
+display settings
+uninstall apps
+```
+
+About 90 pages on Windows and 60 on elementary OS. They are found however you write them: `darkmode`, `dark mode`, `wifi`, `wi-fi`.
+
+## Safe by design
+
+- **A command is listed only when you type its name.** Typing a topic such as `wifi` or `touchpad` shows you the settings page; it never switches anything off by accident.
+- **Commands that could lose work ask first.** Shut down, restart, log out and similar commands show a question, with **Cancel** as the default.
+- **Only what your computer has.** No battery, no keyboard light, no Bluetooth? Those commands aren't shown.
+
+## Give a command a word or a key
+
+Every command can have an alias or its own hotkey, and any of them can be turned off. See [Aliases and hotkeys](/customize/shortcuts-and-aliases).

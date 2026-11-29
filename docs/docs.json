@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "lummo",
-  "description": "Documentation for lummo — Spotlight search, clipboard history, conversions and quick math for Windows and Linux.",
+  "description": "Documentation for lummo: Spotlight search, quick math, conversions, system commands and clipboard history for Windows and elementary OS.",
   "colors": {
     "primary": "#6D28D9",
     "light": "#6BB1FE",
@@ -67,10 +67,46 @@
   "navigation": {
     "groups": [
       {
-        "group": "Quick Start",
+        "group": "Get started",
         "pages": [
           "index",
-          "untitled-page"
+          "install",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Spotlight",
+        "pages": [
+          "spotlight/overview",
+          "spotlight/apps-and-files",
+          "spotlight/calculator-and-conversions",
+          "spotlight/system-commands",
+          "spotlight/window-manager",
+          "spotlight/web-search"
+        ]
+      },
+      {
+        "group": "Features",
+        "pages": [
+          "features/clipboard-history",
+          "features/caps-lock-indicator",
+          "features/notch"
+        ]
+      },
+      {
+        "group": "Customize",
+        "pages": [
+          "customize/shortcuts-and-aliases",
+          "customize/settings"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "help/keyboard-shortcuts",
+          "help/troubleshooting",
+          "help/updates",
+          "help/privacy"
         ]
       }
     ]

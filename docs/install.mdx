@@ -1,0 +1,69 @@
+---
+title: "Install"
+description: "Download lummo for Windows or elementary OS and get it running."
+icon: "download"
+---
+
+<Tabs>
+  <Tab title="Windows">
+    lummo runs on **Windows 10 and Windows 11** (64-bit).
+
+    <Steps>
+      <Step title="Download">
+        Get lummo from the [download page](https://lummo.space/download), or install it from the Microsoft Store.
+      </Step>
+      <Step title="Open the installer">
+        Open the downloaded file from your browser's downloads or your Downloads folder.
+      </Step>
+      <Step title="If Windows warns you">
+        Windows double-checks apps it hasn't seen many times yet. If **Windows protected your PC** appears, click **More info**, then **Run anyway**. The [download page](https://lummo.space/download) shows each click.
+      </Step>
+      <Step title="Done">
+        lummo starts and opens its Settings. Press <kbd>Alt</kbd> + <kbd>Space</kbd> to open Spotlight.
+      </Step>
+    </Steps>
+
+    <Tip>
+      The Microsoft Store version installs without the warning, and the Store keeps it up to date.
+    </Tip>
+  </Tab>
+  <Tab title="elementary OS">
+    lummo is made for **elementary OS 8**, on both the Secure Session (Wayland, the default) and the Classic Session.
+
+    <Steps>
+      <Step title="Download the .deb">
+        Get the `.deb` package from the [download page](https://lummo.space/download).
+      </Step>
+      <Step title="Install it">
+        Open the file to install it with your software installer, or run:
+
+        ```bash
+        sudo apt install ./Lummo_*_amd64.deb
+        ```
+      </Step>
+      <Step title="Open lummo">
+        Find **lummo** in the Applications menu. It opens its Settings the first time. Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to open Spotlight.
+      </Step>
+    </Steps>
+
+    <Note>
+      An **AppImage** is also on the [releases page](https://github.com/sanjitsingha/lumio/releases) if you prefer not to install a package.
+    </Note>
+  </Tab>
+  <Tab title="Other Linux">
+    lummo also runs on other Linux desktops, with some limits:
+
+    - **GNOME or KDE on X11:** everything works as on elementary OS.
+    - **GNOME on Wayland:** GNOME doesn't let apps register global shortcuts. Add a custom keyboard shortcut in your system settings that runs `lummo --toggle`.
+
+    The System commands and the window manager are made for elementary OS and are not offered elsewhere.
+  </Tab>
+</Tabs>
+
+## Start at login
+
+lummo starts when you log in, so Spotlight is always ready. Turn this off in **Settings → General → Launch at startup**.
+
+## Updates
+
+lummo checks for new versions on its own. See [Updates](/help/updates).

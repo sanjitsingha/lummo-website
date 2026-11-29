@@ -1,0 +1,41 @@
+---
+title: "Caps Lock indicator"
+description: "A small badge at your text cursor when Caps Lock is on, like on a Mac."
+icon: "arrow-big-up"
+---
+
+When you turn on Caps Lock, a small ⇪ badge appears right at the blinking text cursor of the field you are typing in, and follows it. It also appears when you click into a text field while Caps Lock is already on.
+
+It never takes the keyboard focus, and clicks go straight through it. Like on a Mac, turning Caps Lock off simply hides it.
+
+## Settings
+
+In **Settings → Caps Indicator**:
+
+| Setting | Choices |
+|---|---|
+| **Show Caps Lock indicator** | Turn it on or off |
+| **Position** | Near, below or above the text cursor |
+| **Display duration** | Until you type, while Caps Lock is on, or from 0.2 to 10 seconds |
+| **Size**, **Opacity**, **Corner radius** | How it looks |
+| **Animation** | Off, fast, normal or slow |
+| **Show when you click into a text field** | Also show it when a field gets focus with Caps Lock on |
+
+## Where it appears
+
+The indicator needs to know where your text cursor is, and apps report that in different ways.
+
+- **Windows:** most apps, including Settings, the Start menu search and Windows Terminal.
+- **elementary OS:** GTK apps, Terminal, LibreOffice, VS Code, and Chrome.
+
+Fields that take only numbers, such as PIN or phone fields, get no indicator.
+
+<Accordion title="No indicator in Chrome or another Chromium app on Linux?">
+  Chromium-based apps expose their text cursor only when started with an extra flag. Start Chrome with:
+
+  ```bash
+  google-chrome --force-renderer-accessibility
+  ```
+
+  For the Flatpak version: `flatpak run com.google.Chrome --force-renderer-accessibility`.
+</Accordion>

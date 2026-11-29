@@ -1,0 +1,35 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the most common problems."
+icon: "life-buoy"
+---
+
+<AccordionGroup>
+  <Accordion title="Windows says “Windows protected your PC”">
+    Windows double-checks apps it hasn't seen many times yet. Click **More info**, then **Run anyway**. The [download page](https://lummo.space/download) shows each step. The Microsoft Store version doesn't show this warning.
+  </Accordion>
+  <Accordion title="The shortcut doesn't open Spotlight">
+    Another app may already use that combination. Open **Settings → Spotlight**, record a new shortcut, and lummo tells you if it is taken and by what.
+
+    On elementary OS, <kbd>Alt</kbd> + <kbd>Space</kbd> is used by the window menu, which is why lummo uses <kbd>Ctrl</kbd> + <kbd>Space</kbd>.
+
+    On GNOME with Wayland, apps can't register global shortcuts: add a custom shortcut in your system settings that runs `lummo --toggle`.
+  </Accordion>
+  <Accordion title="A file I just created isn't found">
+    The index updates within moments. If the file is outside your home folder, or in an excluded folder, add its folder in **Settings → Spotlight → Folders to index**, or remove the exclusion.
+  </Accordion>
+  <Accordion title="No Caps Lock indicator in an app">
+    The app doesn't report where its text cursor is. On Linux, Chrome and other Chromium apps need to be started with `--force-renderer-accessibility`. See [Caps Lock indicator](/features/caps-lock-indicator).
+  </Accordion>
+  <Accordion title="No tray icon on elementary OS">
+    elementary OS shows no tray icons by default. Open lummo from the Applications menu to get its Settings, or install `wingpanel-indicator-ayatana` for tray icons.
+  </Accordion>
+  <Accordion title="A system command isn't listed">
+    Commands are listed only when you type their name, so a topic such as `wifi` alone shows the settings page instead. Commands for hardware your computer doesn't have, such as a keyboard light, are not shown. Check also that the command isn't turned off in **Settings → Shortcut**.
+  </Accordion>
+  <Accordion title="Start over">
+    **Settings → General → Reset all settings** restores every setting. **Clear cache** rebuilds the file index.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? [Open an issue on GitHub](https://github.com/sanjitsingha/lumio/issues).

@@ -1,0 +1,36 @@
+---
+title: "Window manager"
+description: "Snap, move and center the window you are using, from Spotlight."
+icon: "panels-top-left"
+---
+
+<Note>
+  The window manager is for **elementary OS** and comes with the next lummo update after 0.1.37.
+</Note>
+
+Open Spotlight over the window you want to place, type `window`, and pick what to do. The window you were using moves at once.
+
+| Command | What it does |
+|---|---|
+| Snap Window Left / Right | Fills the left or right half of the screen. Run it again to undo. |
+| Move Window to Top Left / Top Right / Bottom Left / Bottom Right | Moves it into that corner, keeping its size |
+| Move Window to Top / Bottom / Left Edge / Right Edge | Moves it against that edge, keeping its size |
+| Center Window | Moves it to the middle of the screen |
+| Maximize Window | Fills the screen, or restores it |
+| Restore Window | Puts it back to its size before snapping or maximizing |
+| Fill Window Height / Width | Stretches it to the full height or width of the screen |
+| Minimize Window | Hides it |
+
+Type more to narrow the list: `window top left`, `snap right`, `center window`.
+
+<Tip>
+  Give the ones you use most a hotkey in **Settings → Shortcut**, under **System**. See [Aliases and hotkeys](/customize/shortcuts-and-aliases).
+</Tip>
+
+## Turn it off
+
+If you don't want window commands in Spotlight, turn off **Settings → General → Window manager**.
+
+## Why no quarters?
+
+elementary OS lets apps move windows but not resize them to an exact size. So corners and edges keep the window's size, while the left and right halves use elementary's own tiling.
