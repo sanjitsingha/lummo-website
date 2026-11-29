@@ -108,12 +108,6 @@
           "help/updates",
           "help/privacy"
         ]
-      },
-      {
-        "group": "Search",
-        "pages": [
-          "untitled-page"
-        ]
       }
     ]
   }
