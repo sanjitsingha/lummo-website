@@ -1,13 +1,12 @@
 import Image from "next/image";
-import { REPO_URL } from "@/lib/release";
 
-const LINKS = [
+const LINKS: { label: string; href: string; external?: boolean }[] = [
   // from the root, so they work on the download page too
   { label: "Download", href: "/#download" },
+  { label: "Docs", href: "/docs" },
   { label: "FAQ", href: "/#faq" },
   { label: "Changelog", href: "/changelog" },
   { label: "Privacy", href: "/privacy-policy" },
-  { label: "GitHub", href: REPO_URL, external: true },
 ];
 
 /** The end of the page, in the FAQ's grey so the two read as one: who made it, a few links and the trademark notice. */
@@ -35,9 +34,8 @@ export default function SiteFooter() {
           </nav>
         </div>
         <p className="max-w-[60rem] text-xs leading-[1.6] text-ink-3">
-          lummo is an independent project and is not affiliated with, endorsed by or sponsored by Apple Inc. Apple,
-          Mac and Spotlight are trademarks of Apple Inc. Windows is a trademark of the Microsoft group of companies.
-          Linux® is the registered trademark of Linus Torvalds.
+          Windows is a trademark of the Microsoft group of companies. Linux® is the registered trademark of Linus
+          Torvalds.
         </p>
       </div>
     </footer>

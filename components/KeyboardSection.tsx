@@ -4,10 +4,10 @@ import { getLatestRelease, RELEASES_URL } from "@/lib/release";
 
 type Feature = { lead: string; rest: string; icon: ReactNode };
 
-const KEYBOARD_FIRST: Feature = { lead: "Keyboard-first.", rest: "Keep both hands on the keys.", icon: <><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></> };
-const YOURS: Feature = { lead: "Yours.", rest: "Aliases and hotkeys you pick.", icon: <><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></> };
-const PRIVATE: Feature = { lead: "Private.", rest: "Your clipboard stays on your device.", icon: <><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></> };
-const FREE: Feature = { lead: "Free.", rest: "All of it, at no cost.", icon: <><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></> };
+const KEYBOARD_FIRST: Feature = { lead: "Keyboard-first.", rest: "Open, switch and convert without the mouse.", icon: <><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></> };
+const YOURS: Feature = { lead: "Your shortcuts.", rest: "Pick your own hotkeys and aliases.", icon: <><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></> };
+const PRIVATE: Feature = { lead: "Private.", rest: "Searches and copies stay on your computer.", icon: <><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></> };
+const FREE: Feature = { lead: "Free.", rest: "Every feature, with no account and no ads.", icon: <><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></> };
 
 /** A 1px ring on a key's rounded edge, lit only around its top-left corner. */
 const KEY_RING: CSSProperties = {
@@ -77,9 +77,9 @@ export default async function KeyboardSection() {
       {/* under 1024px the text sits below the keyboard, on its faded bottom */}
       <div className="relative z-10 max-lg:order-2 max-lg:-mt-8">
         <h2 id="keyboard-title" className="text-[clamp(1.0625rem,1.35vw,1.3125rem)] leading-[1.3] font-medium tracking-[-0.02em] text-ink">
-          It’s not about saving time.
+          Built for people who get things done.
           <br />
-          <span className="text-ink-2">It’s about feeling like you’re never wasting it.</span>
+          <span className="text-ink-2">Less clicking. More doing.</span>
         </h2>
         <div className="mt-8">
           <SystemDownload linux={release?.deb ?? RELEASES_URL} placement="keyboard-section" />

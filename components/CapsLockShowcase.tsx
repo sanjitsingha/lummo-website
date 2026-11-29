@@ -51,8 +51,12 @@ export default function CapsLockShowcase() {
       <Screen />
       {/* sits on the dark bottom of the screen, where it has faded into the page */}
       <h2 id="caps-title" className="relative -mt-[clamp(40px,4.5vw,60px)] text-center text-[clamp(1.25rem,1.8vw,1.625rem)] font-medium tracking-[-0.02em] text-ink">
-        Caps Lock, <span className="text-ink-2">right where you type.</span>
+        Caps Lock indicator. <span className="text-ink-2">Right where you type.</span>
       </h2>
+      <p className="relative mx-auto mt-3 max-w-[38rem] text-pretty text-center text-[clamp(0.9375rem,1.1vw,1.0625rem)] leading-[1.55] text-ink-2">
+        Turn on Caps Lock and a small badge appears at your text cursor, so you never type a whole sentence in capitals by
+        mistake. It hides again as soon as you type.
+      </p>
     </section>
   );
 }

@@ -12,15 +12,15 @@ const RECENTLY_OPENED = [
   { name: "Google Chrome", icon: APP_ICONS.chrome },
 ];
 
-/** Everything on the hotkey, opening apps first, each shown in a still Spotlight mockup. */
+/** Everything on the hotkey, opening apps first, each shown in a still mockup of the search bar. */
 export default function FeatureGrid() {
   return (
     <section id="features" aria-labelledby="features-title" className="w-full pt-24 max-sm:pt-8 lg:pt-36">
       <h2 id="features-title" className="mb-12 text-center text-[clamp(1.25rem,1.8vw,1.625rem)] font-medium tracking-[-0.02em] text-ink lg:mb-16">
-        One hotkey. <span className="text-ink-2">All of this.</span>
+        What lummo does. <span className="text-ink-2">All from one hotkey.</span>
       </h2>
       <FeatureCarousel>
-        <SpotlightMockCard tone="purple" query="Figma" lead="Open anything." rest="Super quick.">
+        <SpotlightMockCard tone="purple" query="Figma" lead="Open apps and files." rest="Type a few letters and press Enter. The apps you use most come first.">
           <MockHeading>Top Hit</MockHeading>
           <MockRow name="Figma" icon={APP_ICONS.figma} selected />
           <MockHeading>Recently opened</MockHeading>
@@ -28,12 +28,12 @@ export default function FeatureGrid() {
             <MockRow key={app.name} {...app} />
           ))}
         </SpotlightMockCard>
-        <SpotlightMockCard query="$1" panelWidth="100cqw" lead="Money, converted." rest="166 currencies, updated daily and ready offline.">
+        <SpotlightMockCard query="$1" panelWidth="100cqw" lead="Convert currencies." rest="166 currencies, with rates updated once a day that keep working offline.">
           <CurrencyAnswer />
           <MockHeading>Related</MockHeading>
           <MockRow name="Search Google for “1 USD to INR”" subtitle="Web search" icon={APP_ICONS.chrome} />
         </SpotlightMockCard>
-        <SpotlightMockCard tone="blue" query="5'10 in cm" panelWidth="100cqw" lead="Every unit, understood." rest="Height, weight, temperature and more, typos included.">
+        <SpotlightMockCard tone="blue" query="5'10 in cm" panelWidth="100cqw" lead="Convert units." rest="Length, weight, temperature, area, data and more. Typos are fine.">
           <MockSplit
             left={{ code: "ft", amount: "5 ft 10 in", name: "Feet", note: "Length" }}
             right={{ code: "cm", amount: "177.8 cm", name: "Centimeters", note: "1 ft = 30.48 cm" }}
@@ -41,16 +41,16 @@ export default function FeatureGrid() {
           <MockHeading>Related</MockHeading>
           <MockRow name="Search Google for “5 ft 10 in to cm”" subtitle="Web search" icon={APP_ICONS.chrome} />
         </SpotlightMockCard>
-        <SpotlightMockCard lead="Quick files." rest="Everything you copy, ready to paste again.">
+        <SpotlightMockCard lead="Clipboard history." rest="Text, links, images and files you copied, ready to copy again.">
           <MockQuickFiles />
         </SpotlightMockCard>
-        <SpotlightMockCard tone="teal" query="249*12" panelWidth="100cqw" fade={0.85} lead="Quick math." rest="Type a sum and the answer is already there.">
+        <SpotlightMockCard tone="teal" query="249*12" panelWidth="100cqw" fade={0.85} lead="Quick math." rest="Type a sum like 249*12 and the answer shows up before you press Enter.">
           <MockHeading>Calculator</MockHeading>
           <MockCalc expression="249 × 12" answer="2988" />
           <MockHeading>Web</MockHeading>
           <MockRow name="Search Google for “249*12”" subtitle="Web search" icon={APP_ICONS.chrome} />
         </SpotlightMockCard>
-        <SpotlightMockCard query="best laptops 2026" fade={1.08} lead="Search the web." rest="Press enter and Google opens in your default browser.">
+        <SpotlightMockCard query="best laptops 2026" fade={1.08} lead="Search the web." rest="Anything else goes to a Google search, in the browser you choose.">
           <MockHeading>Web</MockHeading>
           <MockRow name="Search Google for “best laptops 2026”" subtitle="Web search" icon={APP_ICONS.chrome} selected />
           {/* empty panel below the result, so the fade has room and the result stays clear */}

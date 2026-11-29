@@ -3,7 +3,7 @@ import BlindsBackground from "@/components/BlindsBackground";
 import SystemDownload from "@/components/SystemDownload";
 import { getLatestRelease, RELEASES_URL } from "@/lib/release";
 
-/** The first screen: lummo is a productivity app on a hotkey, with Spotlight at the centre under a beam of light. */
+/** The first screen: what lummo is and does, with its search panel at the centre under a beam of light. */
 export default async function WhatIsLummo() {
   const release = await getLatestRelease();
 
@@ -19,11 +19,13 @@ export default async function WhatIsLummo() {
       {/* pure black from below the mockup down, so no color sits behind the description and button */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[58%] bg-[linear-gradient(180deg,transparent_0%,#000_48%,#000_100%)]" />
       <h1 id="hero-title" className="sr-only">
-        Everything you need, one hotkey away.
+        lummo, a keyboard-first productivity app for Windows and Linux
       </h1>
       <SpotlightPanel />
-      <p className="relative z-20 mt-[clamp(16px,2.4svh,28px)] max-w-[44rem] text-pretty text-[clamp(1rem,1.25vw,1.1875rem)] leading-[1.5] tracking-[-0.012em] text-ink-2">
-        lummo puts search, clipboard history, conversions and quick math on a single shortcut.
+      <p className="relative z-20 mt-[clamp(16px,2.4svh,28px)] max-w-[46rem] text-pretty text-[clamp(1rem,1.25vw,1.1875rem)] leading-[1.5] tracking-[-0.012em] text-ink-2">
+        lummo is a free productivity app for Windows and Linux. Press a hotkey and type to open apps and files,
+        change system settings like Wi-Fi or dark mode, convert units and currencies, work out quick sums, or get back
+        something you copied earlier.
       </p>
       <div className="relative z-20 mt-[clamp(20px,3.2svh,32px)] flex flex-col items-center gap-3 sm:flex-row sm:gap-6">
         <SystemDownload linux={release?.deb ?? RELEASES_URL} placement="hero" />

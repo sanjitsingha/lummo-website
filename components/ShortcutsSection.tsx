@@ -56,7 +56,7 @@ export default function ShortcutsSection() {
   return (
     <section id="shortcuts" aria-labelledby="shortcuts-title" className="mx-auto w-full max-w-[1600px] px-3 pt-24 sm:px-5 lg:pt-36">
       <h2 id="shortcuts-title" className="mb-12 text-center text-[clamp(1.25rem,1.8vw,1.625rem)] font-medium tracking-[-0.02em] text-ink lg:mb-16">
-        Every command. <span className="text-ink-2">Your keys.</span>
+        Hotkeys and aliases. <span className="text-ink-2">For anything lummo can open.</span>
       </h2>
       <article className="relative isolate grid overflow-hidden rounded-[18px] border border-white/12 bg-[#0b0b0f] max-lg:bg-black lg:h-[620px] lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
         <BlindsBackground color="#2563eb" shine={0.5} shineWidth={0.5} phoneWidth={580} phoneShine={0.28} />
@@ -64,10 +64,10 @@ export default function ShortcutsSection() {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[62%] bg-[linear-gradient(180deg,transparent_0%,#000_45%)] lg:hidden" />
         <div className="relative flex flex-col justify-center p-6 max-lg:order-2 max-lg:pt-2 sm:p-10 sm:max-lg:pt-2 lg:p-16">
           <h3 className="text-[clamp(1.625rem,3.2vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.02em] text-ink max-sm:text-[21px] max-sm:leading-[1.2]">
-            Skip the search when you already know.
+            Jump straight to what you use every day.
           </h3>
           <p className="mt-5 max-w-[32rem] text-[clamp(1rem,1.3vw,1.25rem)] leading-[1.6] text-ink-2 max-sm:mt-2.5 max-sm:text-[14px] max-sm:leading-[1.55]">
-            Give any app, system command or setting its own global hotkey, or a short alias to type in Spotlight.
+            Give any app, setting or system command its own hotkey, or a short word to type in the search bar, like dm for dark mode.
           </p>
         </div>
         <div className="relative h-[360px] max-lg:order-1 sm:h-[440px] lg:h-auto">

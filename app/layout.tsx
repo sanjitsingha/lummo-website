@@ -9,15 +9,27 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const title = "lummo Space - Spotlight search and productivity tools for Windows and Linux";
+const title = "lummo: a free productivity app for Windows and Linux";
 const description =
-  "Find apps and files, convert currencies and measurements, do quick math and bring back anything you copied, all from one hotkey. Free for Windows and Linux.";
+  "A free productivity app for Windows and Linux. Open apps and files, change settings, convert units and currencies and reuse what you copied, all from one hotkey.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
   applicationName: "lummo",
+  keywords: [
+    "productivity app",
+    "Windows productivity app",
+    "Linux productivity app",
+    "keyboard shortcuts",
+    "file search",
+    "clipboard history",
+    "unit converter",
+    "currency converter",
+    "Caps Lock indicator",
+    "elementary OS",
+  ],
   alternates: { canonical: "/" },
   openGraph: { title, description, url: "/", siteName: "lummo", type: "website" },
   twitter: { card: "summary", title, description },

@@ -4,7 +4,7 @@ import Key from "@/components/Key";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import StartDownload from "@/components/StartDownload";
-import { getLatestRelease, RELEASES_URL, REPO_URL } from "@/lib/release";
+import { getLatestRelease, RELEASES_URL } from "@/lib/release";
 
 export const metadata: Metadata = {
   title: "Downloading lummo for Windows",
@@ -86,11 +86,7 @@ export default async function DownloadPage() {
           <h2 className="text-[17px] text-ink lg:text-[18px]">Why does Windows warn about lummo?</h2>
           <p className="mt-2 text-[15px] leading-[1.65] text-ink-2">
             Windows shows that blue box for apps it hasn&apos;t seen many times yet, and lummo is brand new. It
-            isn&apos;t a virus: lummo is free and open source, so anyone can read every line of its code on{" "}
-            <a href={REPO_URL} className="text-accent underline-offset-2 hover:underline">
-              GitHub
-            </a>
-            .
+            isn&apos;t a virus. The warning simply goes away once enough people have installed the app.
           </p>
           <p className="mt-3 text-[15px] leading-[1.65] text-ink-2">
             Using Microsoft Edge? If it says the file &ldquo;isn&apos;t commonly downloaded&rdquo;, click the{" "}
