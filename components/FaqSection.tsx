@@ -71,15 +71,16 @@ const FAQS: { question: string; answer: ReactNode; text?: string }[] = [
     question: "Why does Windows warn me when I install it?",
     answer: (
       <>
-        Windows shows a blue &ldquo;Windows protected your PC&rdquo; box for apps it hasn&apos;t seen many times yet,
-        and lummo is new. Click More info, then Run anyway. The{" "}
+        It won&apos;t if you get lummo from the Microsoft Store, where the Windows buttons on this page take you. The
+        installer from the{" "}
         <a href="/download" className={LINK}>
           download page
         </a>{" "}
-        shows each step.
+        is new to Windows, so it shows a blue &ldquo;Windows protected your PC&rdquo; box first. Click More info, then
+        Run anyway.
       </>
     ),
-    text: "Windows shows a blue \"Windows protected your PC\" box for apps it hasn't seen many times yet, and lummo is new. Click More info, then Run anyway. The download page shows each step.",
+    text: "It won't if you get lummo from the Microsoft Store, where the Windows buttons on this page take you. The installer from the download page is new to Windows, so it shows a blue \"Windows protected your PC\" box first. Click More info, then Run anyway.",
   },
   {
     question: "Will it slow down my computer?",
@@ -89,7 +90,7 @@ const FAQS: { question: string; answer: ReactNode; text?: string }[] = [
   {
     question: "How do I get updates?",
     answer:
-      "lummo checks for new versions on its own and tells you when one is ready, so updating takes one click. The download buttons on this page always give you the latest version.",
+      "On Windows, the Microsoft Store keeps lummo up to date for you. On Linux, lummo checks for new versions on its own and tells you when one is ready, so updating takes one click.",
   },
   {
     question: "Is there a Mac version?",

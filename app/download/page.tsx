@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import StartDownload from "@/components/StartDownload";
 import { getLatestRelease, RELEASES_URL } from "@/lib/release";
+import { MICROSOFT_STORE_URL } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Downloading lummo for Windows",
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Where Windows visitors go from the download buttons: the installer starts downloading, and the
- * page walks them past Windows' warning for new apps, which is where most people gave up.
+ * The direct Windows installer, for anyone not using the Microsoft Store (the FAQ and the docs link here):
+ * it starts downloading, and the page walks them past Windows' warning for new apps, where most people gave up.
  */
 export default async function DownloadPage() {
   const release = await getLatestRelease();
@@ -87,6 +88,19 @@ export default async function DownloadPage() {
           <p className="mt-2 text-[15px] leading-[1.65] text-ink-2">
             Windows shows that blue box for apps it hasn&apos;t seen many times yet, and lummo is brand new. It
             isn&apos;t a virus. The warning simply goes away once enough people have installed the app.
+          </p>
+          <p className="mt-3 text-[15px] leading-[1.65] text-ink-2">
+            Rather skip it? The{" "}
+            <a
+              href={MICROSOFT_STORE_URL}
+              data-umami-event="download"
+              data-umami-event-platform="windows"
+              data-umami-event-placement="download-page"
+              className="text-accent underline-offset-2 hover:underline"
+            >
+              Microsoft Store version
+            </a>{" "}
+            installs without any warning.
           </p>
           <p className="mt-3 text-[15px] leading-[1.65] text-ink-2">
             Using Microsoft Edge? If it says the file &ldquo;isn&apos;t commonly downloaded&rdquo;, click the{" "}

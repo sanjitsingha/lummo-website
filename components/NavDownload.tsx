@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { getLatestRelease, RELEASES_URL } from "@/lib/release";
+import { MICROSOFT_STORE_URL } from "@/lib/store";
 
 /**
- * The navbar's "download" link. Hovering (or tabbing into) it drops down a direct
- * link to each installer; a tap on touch screens just scrolls to the download section.
+ * The navbar's "download" link. Hovering (or tabbing into) it drops down a link for each
+ * system; a tap on touch screens just scrolls to the download section.
  */
 export default async function NavDownload() {
   const release = await getLatestRelease();
   const options = [
-    // the download page starts the installer and shows how to open it past Windows' warning
-    { name: "windows", format: ".exe", href: "/download" },
+    { name: "windows", format: "Microsoft Store", href: MICROSOFT_STORE_URL },
     { name: "linux", format: ".deb", href: release?.deb ?? RELEASES_URL },
   ];
 
