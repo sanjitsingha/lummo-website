@@ -3,6 +3,21 @@ export type ChangelogEntry = { version: string; date: string; changes: string[] 
 /** What changed for people using lummo, newest first. Add each new release at the top. Build-only releases are left out. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "0.1.38",
+    date: "2026-12-08",
+    changes: [
+      "Addons: add or remove lummo's own apps, and see what each one does.",
+      "Super Snippet: type a keyword in any app and it becomes your snippet, filled in with the date, the clipboard or values you type. Create snippets right in Spotlight.",
+      "Auto Quit closes the apps you choose when you are done with them: unused for a while, open too long, when you are away, or at a time of day.",
+      "Download Any downloads video and audio from a link. In versions from GitHub; the Microsoft Store version leaves it out.",
+      "Quick AI: type a question in Spotlight and press Tab for an answer from the AI service you connect, with a picture from Wikipedia for people, places and things.",
+      "A window manager in Spotlight: snap, move and center the window you are using.",
+      "On Windows, the Windows key opens lummo. Choose another shortcut in Settings → Shortcut.",
+      "Restore Windows Settings puts back every Windows setting lummo changed.",
+      "Quick files is a list with a preview, and folders show their own icon.",
+    ],
+  },
+  {
     version: "0.1.37",
     date: "2026-11-25",
     changes: [

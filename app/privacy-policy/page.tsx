@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
 const CONTACT_EMAIL = "contact@lummo.space";
-const LAST_UPDATED = "November 25, 2026";
+const LAST_UPDATED = "December 8, 2026";
 
 const title = "Privacy Policy - lummo";
 const description = "What the lummo app and website collect, what stays on your device, and how to turn usage statistics off.";
@@ -45,6 +45,8 @@ export default function PrivacyPolicyPage() {
                   "The index of your apps, files and folders that makes search fast.",
                   "Your clipboard history, including copied text, links, images and files.",
                   "The latest exchange rates, so conversions work offline.",
+                  "Your snippets and their keywords (Super Snippet), the apps you choose for Auto Quit, and the list of your downloads (Download Any).",
+                  "The keys of the AI services you connect in Settings → AI. They are kept in your system's password store, not in lummo's settings.",
                 ]}
               />
               <p>
@@ -53,11 +55,23 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
+            <Section id="keyboard" title="Super Snippet and your keyboard">
+              <p>
+                Super Snippet replaces a keyword you type with your snippet, in any app. To notice the keyword, lummo reads the keys
+                you press while Super Snippet is on and at least one snippet has a keyword. It keeps only the last few characters, in
+                memory, and only to compare them with your keywords. What you type is never saved, logged or sent anywhere.
+              </p>
+              <p>
+                You can turn Super Snippet off, or turn it off for particular apps, in Settings → Super Snippet. Uninstalling it in
+                Addons stops it as well.
+              </p>
+            </Section>
+
             <Section id="usage-statistics" title="Usage statistics">
               <p>
                 To understand how lummo is used, the app sends anonymous statistics to{" "}
                 <ExternalLink href="https://posthog.com/privacy">PostHog</ExternalLink>, which keeps them in the United States.
-                Versions 0.1.36 and earlier, including the Microsoft Store version until it is updated, send them to{" "}
+                Versions 0.1.36 and earlier send them to{" "}
                 <ExternalLink href="https://aptabase.com/legal/privacy">Aptabase</ExternalLink> instead. This is{" "}
                 <strong>on by default</strong> and you can turn it off in Settings → About.
               </p>
@@ -100,11 +114,23 @@ export default function PrivacyPolicyPage() {
                     <strong>Get exchange rates</strong> from lummo.space, at most once a day.
                   </>,
                   <>
-                    <strong>Check for and download updates</strong> from GitHub.
+                    <strong>Check for and download updates</strong> from GitHub. The Microsoft Store version is updated by the Store
+                    instead.
                   </>,
                   <>
                     <strong>Search the web</strong>, only when you choose it. Your search then opens
                     on Google in your browser, under Google&apos;s own privacy policy.
+                  </>,
+                  <>
+                    <strong>Answer a question with Quick AI</strong>, only if you connect an AI service in Settings → AI. When you type a
+                    question in Spotlight and press Tab, the question is sent to the service you connected (Groq, Google Gemini,
+                    OpenRouter or Cohere), under that service&apos;s own privacy policy and terms. Unless you turn Wikipedia off in
+                    Settings → AI, the question&apos;s topic is also looked up on Wikipedia. Nothing is sent while you type.
+                  </>,
+                  <>
+                    <strong>Download with Download Any</strong>, in versions from GitHub (it isn&apos;t part of the Microsoft Store
+                    version). Setting it up downloads yt-dlp, FFmpeg and QuickJS from GitHub. A link you download is fetched from
+                    its own site, such as YouTube.
                   </>,
                 ]}
               />
