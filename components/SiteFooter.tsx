@@ -4,6 +4,7 @@ const LINKS: { label: string; href: string; external?: boolean }[] = [
   // from the root, so they work on the download page too
   { label: "Download", href: "/#download" },
   { label: "Docs", href: "/docs" },
+  { label: "Blog", href: "/blogs" },
   { label: "FAQ", href: "/#faq" },
   { label: "Changelog", href: "/changelog" },
   { label: "Privacy", href: "/privacy-policy" },

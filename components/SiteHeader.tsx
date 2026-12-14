@@ -3,7 +3,7 @@ import Link from "next/link";
 import HeaderFade from "@/components/HeaderFade";
 import NavDownload from "@/components/NavDownload";
 
-/** The logo, home, on the left and the docs link and download menu on the right, fixed to the top of every page. */
+/** The logo, home, on the left and the blog and docs links and download menu on the right, fixed to the top of every page. */
 export default function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -22,6 +22,9 @@ export default function SiteHeader() {
         />
       </Link>
       <nav className="flex items-center gap-6 text-[15px] text-ink sm:gap-8 sm:text-base lg:text-[17px]">
+        <Link href="/blogs" className="transition-colors duration-150 hover:text-ink-2">
+          blog
+        </Link>
         {/* a plain link: /docs is served by Mintlify through a rewrite, not by this app */}
         <a href="/docs" className="transition-colors duration-150 hover:text-ink-2">
           docs

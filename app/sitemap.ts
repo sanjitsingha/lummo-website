@@ -1,10 +1,19 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/blogs";
 import { SITE_URL } from "@/lib/site";
 
-/** The landing page, changelog and privacy policy. */
-export default function sitemap(): MetadataRoute.Sitemap {
+/** The landing page, the blog and each post, the changelog and the privacy policy. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/blogs`, changeFrequency: "weekly", priority: 0.6 },
+    ...posts.map(({ slug, date }) => ({
+      url: `${SITE_URL}/blogs/${slug}`,
+      lastModified: date,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     { url: `${SITE_URL}/changelog`, changeFrequency: "weekly", priority: 0.5 },
     { url: `${SITE_URL}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
   ];

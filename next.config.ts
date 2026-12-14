@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  /** The blog reads its posts from content/blogs at run time too, when a cached page is rebuilt, so ship them with the server. */
+  outputFileTracingIncludes: {
+    "/blogs": ["./content/blogs/**/*"],
+    "/blogs/*": ["./content/blogs/**/*"],
+    "/sitemap.xml": ["./content/blogs/**/*"],
+  },
   turbopack: {
     rules: {
       "*.css": {
