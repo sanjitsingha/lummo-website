@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  /** The blog editor's GitHub sign-in moves `npm run dev` from localhost to 127.0.0.1, which the dev server blocks unless listed. */
+  allowedDevOrigins: ["127.0.0.1"],
   /** The blog reads its posts from content/blogs at run time too, when a cached page is rebuilt, so ship them with the server. */
   outputFileTracingIncludes: {
     "/blogs": ["./content/blogs/**/*"],

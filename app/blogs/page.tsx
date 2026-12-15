@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import BlindsBackground from "@/components/BlindsBackground";
 import DraftBadge from "@/components/DraftBadge";
@@ -17,7 +16,10 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/blogs", siteName: "lummo", type: "website" },
 };
 
-/** Every post, newest first, as white text on black under the hero's blinds. */
+/**
+ * Every post under the hero's blinds, as cards a shade lighter than the page with the title, summary and date:
+ * the newest across the full width, the rest in a two-column grid below it (one column on phones).
+ */
 export default async function BlogsPage() {
   const posts = await getPosts();
 
@@ -34,32 +36,29 @@ export default async function BlogsPage() {
         {posts.length === 0 ? (
           <p className="mt-12 text-ink-2">No posts yet. Check back soon.</p>
         ) : (
-          <div className="mt-12 space-y-14">
-            {posts.map(({ slug, title, description, date, cover, draft }) => (
-              <article key={slug}>
-                <Link href={`/blogs/${slug}`} className="group block">
-                  {cover && (
-                    <div className="relative mb-5 aspect-[1200/630] overflow-hidden rounded-2xl border border-line bg-surface">
-                      <Image
-                        src={cover}
-                        alt=""
-                        fill
-                        sizes="(min-width: 52rem) 48rem, 100vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {posts.map(({ slug, title, description, date, draft }, index) => {
+              // the newest post spans the full width; the rest sit two to a row below it
+              const latest = index === 0;
+              return (
+                <article key={slug} className={latest ? "sm:col-span-2" : undefined}>
+                  <Link
+                    href={`/blogs/${slug}`}
+                    className={`flex h-full flex-col rounded border border-white/[0.14] bg-surface transition-colors duration-150 hover:border-white/25 hover:bg-[#161618] ${
+                      latest ? "p-6 sm:p-9" : "p-6 sm:p-7"
+                    }`}
+                  >
+                    <h2 className={`font-bold ${latest ? "text-2xl sm:text-3xl" : "text-xl"}`}>{title}</h2>
+                    <p className={`mt-2 text-ink-2 ${latest ? "sm:text-lg" : ""}`}>{description}</p>
+                    {/* pinned to the bottom right, so the dates line up across a row of cards */}
+                    <div className="mt-auto flex items-center justify-end gap-3 pt-5 text-sm text-ink-2">
+                      {draft && <DraftBadge />}
+                      <time dateTime={date}>{formatPostDate(date)}</time>
                     </div>
-                  )}
-                  <div className="flex items-center gap-3 text-sm text-ink-2">
-                    <time dateTime={date}>{formatPostDate(date)}</time>
-                    {draft && <DraftBadge />}
-                  </div>
-                  <h2 className="mt-1 text-xl font-bold transition-colors duration-150 group-hover:text-ink-2 sm:text-2xl">
-                    {title}
-                  </h2>
-                  <p className="mt-2 text-ink-2">{description}</p>
-                </Link>
-              </article>
-            ))}
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         )}
       </main>

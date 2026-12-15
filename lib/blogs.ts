@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as React from "react";
-import Markdoc from "@markdoc/markdoc";
+import Markdoc, { type Config as MarkdocConfig } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import { cacheLife } from "next/cache";
 import keystaticConfig from "@/keystatic.config";
@@ -27,8 +27,53 @@ export type BlogPost = {
 
 const reader = () => createReader(process.cwd(), keystaticConfig);
 
-/** The post page already wraps the body in an <article>, so Markdoc's own one is left out. */
-const MARKDOC_CONFIG = { nodes: { document: { ...Markdoc.nodes.document, render: undefined } } };
+/** The id in a YouTube video link (youtube.com/watch?v=…, youtu.be/…, /embed/…, /shorts/…, /live/…), or null. */
+function youTubeId(link: string): string | null {
+  try {
+    const url = new URL(link);
+    const host = url.hostname.replace(/^(www|m|music)\./, "");
+    const id =
+      host === "youtu.be"
+        ? url.pathname.split("/")[1]
+        : host === "youtube.com" || host === "youtube-nocookie.com"
+          ? (url.searchParams.get("v") ?? url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1])
+          : undefined;
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+const MARKDOC_CONFIG: MarkdocConfig = {
+  // the post page already wraps the body in an <article>, so Markdoc's own one is left out
+  nodes: { document: { ...Markdoc.nodes.document, render: undefined } },
+  tags: {
+    /** The editor's YouTube video block: a 16:9 player from YouTube's reduced-cookie domain, or the plain link when it is not a video link. */
+    youtube: {
+      selfClosing: true,
+      attributes: { url: { type: String, required: true } },
+      transform(node) {
+        const link = String(node.attributes.url ?? "");
+        const id = youTubeId(link);
+        if (!id) return new Markdoc.Tag("p", {}, [new Markdoc.Tag("a", { href: link }, [link])]);
+        return new Markdoc.Tag("div", { className: "blog-video" }, [
+          new Markdoc.Tag(
+            "iframe",
+            {
+              src: `https://www.youtube-nocookie.com/embed/${id}`,
+              title: "YouTube video",
+              loading: "lazy",
+              allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              allowFullScreen: true,
+              referrerPolicy: "strict-origin-when-cross-origin",
+            },
+            [],
+          ),
+        ]);
+      },
+    },
+  },
+};
 
 /**
  * In development, a fingerprint of the post files. Posts are cached, and the cache does not notice a file saved
