@@ -22,10 +22,42 @@ export type BlogPost = {
   /** YYYY-MM-DD */
   date: string;
   cover: string | null;
+  /** What the cover shows; empty when not written */
+  coverAlt: string;
+  /** YYYY-MM-DD of the post's last commit, when that is after its publish date; set automatically, see lastUpdated() */
+  updated: string | null;
   draft: boolean;
+  /** Overrides for search engines and link previews; empty text and null mean "use the post's own". */
+  seo: {
+    title: string;
+    description: string;
+    /** The chips typed in the editor */
+    keywords: string[];
+    ogTitle: string;
+    ogDescription: string;
+    /** The picture for link previews: the cover, or the OG image uploaded instead of it; see seoOf() */
+    ogImage: string | null;
+    canonical: string | null;
+    noindex: boolean;
+  };
 };
 
 const reader = () => createReader(process.cwd(), keystaticConfig);
+
+/** The date of each post's last commit, by slug, read from git by next.config.ts while building. */
+const COMMIT_DATES: Record<string, string> = JSON.parse(process.env.BLOG_POST_COMMIT_DATES || "{}");
+
+/** When the post was last changed: its last commit, if that came after the publish date. */
+const lastUpdated = (slug: string, published: string): string | null =>
+  COMMIT_DATES[slug] && COMMIT_DATES[slug] > published ? COMMIT_DATES[slug] : null;
+
+type Entry = NonNullable<Awaited<ReturnType<ReturnType<typeof reader>["collections"]["blogs"]["read"]>>>;
+
+/** The editor's SEO fields, with the OG image settled: the cover when "Use cover image" is ticked or no other was uploaded. */
+const seoOf = (entry: Pick<Entry, "seo" | "cover">): BlogPost["seo"] => ({
+  ...entry.seo,
+  ogImage: (!entry.seo.ogImage.discriminant && entry.seo.ogImage.value) || entry.cover,
+});
 
 /** The id in a YouTube video link (youtube.com/watch?v=…, youtu.be/…, /embed/…, /shorts/…, /live/…), or null. */
 function youTubeId(link: string): string | null {
@@ -104,7 +136,10 @@ async function readPosts(_version: string): Promise<BlogPost[]> {
       description: entry.description,
       date: entry.date,
       cover: entry.cover,
+      coverAlt: entry.coverAlt,
+      updated: lastUpdated(slug, entry.date),
       draft: entry.draft,
+      seo: seoOf(entry),
     }))
     .filter((post) => SHOW_DRAFTS || !post.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
@@ -118,7 +153,7 @@ async function readPost(slug: string, _version: string): Promise<(BlogPost & { b
   if (!entry || (entry.draft && !SHOW_DRAFTS)) return null;
   const { content, ...fields } = entry;
   const body = Markdoc.renderers.react(Markdoc.transform(content.node, MARKDOC_CONFIG), React);
-  return { ...fields, slug, body };
+  return { ...fields, slug, updated: lastUpdated(slug, fields.date), seo: seoOf(entry), body };
 }
 
 /** Every published post, newest first. */
@@ -132,6 +167,11 @@ export async function getPost(slug: string) {
   if (slug === NO_POSTS_SLUG || /[/\\]/.test(slug) || slug.startsWith(".")) return null;
   return readPost(slug, devContentVersion());
 }
+
+/** The post's keywords from the editor's SEO section, without blanks or repeats. */
+export const postKeywords = (post: Pick<BlogPost, "seo">): string[] => [
+  ...new Set(post.seo.keywords.map((keyword) => keyword.trim()).filter(Boolean)),
+];
 
 export const formatPostDate = (date: string) =>
   new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(

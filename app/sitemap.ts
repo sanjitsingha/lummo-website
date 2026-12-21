@@ -8,9 +8,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/blogs`, changeFrequency: "weekly", priority: 0.6 },
-    ...posts.map(({ slug, date }) => ({
+    // posts hidden from search engines in the editor, or credited to another site, are left out
+    ...posts.filter(({ seo }) => !seo.noindex && !seo.canonical).map(({ slug, date, updated }) => ({
       url: `${SITE_URL}/blogs/${slug}`,
-      lastModified: date,
+      lastModified: updated ?? date,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),

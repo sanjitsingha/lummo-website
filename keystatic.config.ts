@@ -1,5 +1,6 @@
 import { collection, config, fields } from "@keystatic/core";
 import { block } from "@keystatic/core/content-components";
+import { keywordsField } from "./components/keystatic/keywords-field";
 
 /**
  * The blog editor at /keystatic.
@@ -27,11 +28,10 @@ export default config({
       schema: {
         title: fields.slug({
           name: { label: "Title", validation: { isRequired: true } },
-          slug: { label: "Link", description: "The end of the post's address: lummo.space/blogs/<link>" },
+          slug: { label: "Link" },
         }),
         description: fields.text({
           label: "Summary",
-          description: "One or two sentences. Shown in the post list, in search results and when the link is shared.",
           multiline: true,
           validation: { isRequired: true, length: { max: 200 } },
         }),
@@ -40,16 +40,37 @@ export default config({
           defaultValue: { kind: "today" },
           validation: { isRequired: true },
         }),
-        draft: fields.checkbox({
-          label: "Draft",
-          description: "Drafts are saved but not shown on the site. They do show in npm run dev, so you can check them.",
-          defaultValue: false,
-        }),
-        cover: fields.image({
-          label: "Cover image",
-          description: "Optional. Shown at the top of the post and used when the link is shared. Best at 1200 × 630.",
-          ...IMAGES,
-        }),
+        // drafts are hidden on the live site but show in npm run dev
+        draft: fields.checkbox({ label: "Draft", defaultValue: false }),
+        cover: fields.image({ label: "Cover image", description: "1200 × 630", ...IMAGES }),
+        coverAlt: fields.text({ label: "Cover alt text" }),
+        // there is no "updated on" field: lib/blogs.ts takes it from the post's last commit, see next.config.ts
+        // Anything left empty falls back (app/blogs/[slug]/page.tsx): meta title to "<title> - lummo", meta
+        // description to the summary, OG title to the meta title then the title, OG description to the meta
+        // description then the summary, OG image to the cover, canonical to the post's own address. Noindex also
+        // leaves the post out of the sitemap.
+        seo: fields.object(
+          {
+            title: fields.text({ label: "Meta title", description: "~60 characters", validation: { length: { max: 70 } } }),
+            description: fields.text({
+              label: "Meta description",
+              description: "~155 characters",
+              multiline: true,
+              validation: { length: { max: 160 } },
+            }),
+            keywords: keywordsField({ label: "Meta keywords", description: "Enter or comma after each" }),
+            ogTitle: fields.text({ label: "OG title", validation: { length: { max: 90 } } }),
+            ogDescription: fields.text({ label: "OG description", multiline: true, validation: { length: { max: 200 } } }),
+            // the upload shows only when the box is unticked; left empty, the cover is still used
+            ogImage: fields.conditional(fields.checkbox({ label: "Use cover image as OG image", defaultValue: true }), {
+              true: fields.empty(),
+              false: fields.image({ label: "OG image", description: "1200 × 630", ...IMAGES }),
+            }),
+            canonical: fields.url({ label: "Canonical URL" }),
+            noindex: fields.checkbox({ label: "Noindex", defaultValue: false }),
+          },
+          { label: "SEO" },
+        ),
         content: fields.markdoc({
           label: "Post",
           options: { image: IMAGES },
