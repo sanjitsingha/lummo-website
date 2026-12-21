@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import BlindsBackground from "@/components/BlindsBackground";
 import DraftBadge from "@/components/DraftBadge";
+import ShareButtons from "@/components/ShareButtons";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { formatPostDate, getPost, getPosts, NO_POSTS_SLUG, postKeywords } from "@/lib/blogs";
@@ -70,9 +69,6 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
 
   return (
     <div className="relative isolate flex min-h-[100dvh] flex-col bg-black text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(360px,60svh,600px)]">
-        <BlindsBackground />
-      </div>
       <SiteHeader />
       <main className="mx-auto w-full max-w-[44rem] flex-1 px-5 pt-32 pb-24 sm:px-8">
         <script
@@ -80,17 +76,19 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
           // `<` escaped so text in a post can never close the script tag
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
-        <Link href="/blogs" className="text-sm text-ink-2 transition-colors duration-150 hover:text-ink">
-          ← All posts
-        </Link>
-        <article className="mt-8">
+        <article>
           <header>
-            <div className="flex items-center gap-3 text-sm text-ink-2">
-              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-              {post.draft && <DraftBadge />}
-            </div>
-            <h1 className="mt-2 text-3xl leading-tight font-bold sm:text-4xl">{post.title}</h1>
+            <h1 className="text-3xl leading-tight font-bold sm:text-4xl">{post.title}</h1>
             <p className="mt-4 text-lg leading-[1.6] text-ink-2">{post.description}</p>
+            <div className="flex items-center justify-between gap-4 py-6 text-sm text-ink-2">
+              <div className="flex items-center gap-3">
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{post.minutes} min read</span>
+                {post.draft && <DraftBadge />}
+              </div>
+              <ShareButtons url={`${SITE_URL}/blogs/${post.slug}`} title={post.title} />
+            </div>
           </header>
           {post.cover && (
             <div className="relative mt-10 aspect-[1200/630] overflow-hidden rounded-2xl border border-line bg-surface">

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as React from "react";
-import Markdoc, { type Config as MarkdocConfig } from "@markdoc/markdoc";
+import Markdoc, { type Config as MarkdocConfig, type Node as MarkdocNode } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import { cacheLife } from "next/cache";
 import keystaticConfig from "@/keystatic.config";
@@ -146,14 +146,32 @@ async function readPosts(_version: string): Promise<BlogPost[]> {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- only there to be part of the cache key
-async function readPost(slug: string, _version: string): Promise<(BlogPost & { body: React.ReactNode }) | null> {
+async function readPost(slug: string, _version: string): Promise<(BlogPost & { body: React.ReactNode; minutes: number }) | null> {
   "use cache";
   cacheLife("max");
   const entry = await reader().collections.blogs.read(slug, { resolveLinkedFiles: true });
   if (!entry || (entry.draft && !SHOW_DRAFTS)) return null;
   const { content, ...fields } = entry;
   const body = Markdoc.renderers.react(Markdoc.transform(content.node, MARKDOC_CONFIG), React);
-  return { ...fields, slug, updated: lastUpdated(slug, fields.date), seo: seoOf(entry), body };
+  return {
+    ...fields,
+    slug,
+    updated: lastUpdated(slug, fields.date),
+    seo: seoOf(entry),
+    body,
+    minutes: readingMinutes(content.node),
+  };
+}
+
+/** Minutes to read a post at 230 words a minute, counting its text, tables and code; at least 1. */
+function readingMinutes(document: MarkdocNode): number {
+  let words = 0;
+  for (const node of document.walk()) {
+    if (node.type === "text" || node.type === "code" || node.type === "fence") {
+      words += String(node.attributes.content ?? "").split(/\s+/).filter(Boolean).length;
+    }
+  }
+  return Math.max(1, Math.round(words / 230));
 }
 
 /** Every published post, newest first. */

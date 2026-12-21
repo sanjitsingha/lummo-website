@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BlindsBackground from "@/components/BlindsBackground";
 import DraftBadge from "@/components/DraftBadge";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -25,9 +24,6 @@ export default async function BlogsPage() {
 
   return (
     <div className="relative isolate flex min-h-[100dvh] flex-col bg-black text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(360px,60svh,600px)]">
-        <BlindsBackground />
-      </div>
       <SiteHeader />
       <main className="mx-auto w-full max-w-[52rem] flex-1 px-5 pt-32 pb-24 text-base leading-[1.7] sm:px-8">
         <h1 className="text-3xl font-bold">Blog</h1>
